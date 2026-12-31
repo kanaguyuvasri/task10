@@ -1,0 +1,62 @@
+import java.util.Scanner;
+class Vehicle {
+    String vehicleNumber;
+    String vehicleName;
+    double rentalPrice;
+    Vehicle(String number, String name, double price) {
+        vehicleNumber = number;
+        vehicleName = name;
+        rentalPrice = price;
+    }
+    double calculateRent(int days) {
+        return rentalPrice * days;
+    }
+}
+class Car extends Vehicle {
+    Car(String number, String name, double price) {
+        super(number, name, price);
+    }
+    @Override
+    double calculateRent(int days) {
+        return rentalPrice * days * 1.10;
+    }
+}
+class Bike extends Vehicle {
+    Bike(String number, String name, double price) {
+        super(number, name, price);
+    }
+    @Override
+    double calculateRent(int days) {
+        return rentalPrice * days * 1.05;
+    }
+}
+public class Task14VehiclesRentl {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter Vehicle Type: ");
+        String type = sc.nextLine();
+        System.out.print("Enter Vehicle Number: ");
+        String number = sc.nextLine();
+        System.out.print("Enter Vehicle Name: ");
+        String name = sc.nextLine();
+        System.out.print("Enter Rental Price Per Day: ");
+        double price = sc.nextDouble();
+        System.out.print("Enter Rental Days: ");
+        int days = sc.nextInt();
+        Vehicle v;
+        if (type.equalsIgnoreCase("Car")) {
+            v = new Car(number, name, price);
+        } else if (type.equalsIgnoreCase("Bike")) {
+            v = new Bike(number, name, price);
+        } else {
+            System.out.println("Invalid Vehicle Type");
+            sc.close();
+            return;
+        }
+        double totalRent = v.calculateRent(days);
+        System.out.println("Vehicle Type: " + type);
+        System.out.println("Vehicle Name: " + name);
+        System.out.println("Total Rent: " + totalRent);
+        sc.close();
+    }
+}
